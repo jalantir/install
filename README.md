@@ -18,7 +18,7 @@ npm run dev
 
 - **문구만 고칠 때**: `src/content.js` 하나만 고칩니다.
 - 떠 있는 3D 물체(모양·색·자리): `src/scene/Scene.jsx`의 `ITEMS`, 가운데 창에 보이는 앱 화면: `src/screen.js`
-- 고친 뒤 `npm run deploy`를 실행하면 빌드해서 `gh-pages` 브랜치로 올립니다. 1~2분 뒤 페이지에 반영됩니다. (`main`에 올리면 자동으로 나가게 하는 워크플로는 아직 넣지 못했습니다.)
+- `main`에 올리면 `.github/workflows/pages.yml`이 빌드해서 페이지로 내보냅니다. 1~2분 뒤 반영됩니다.
 
 ## 확인용 주소 파라미터
 
