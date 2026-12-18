@@ -9,15 +9,15 @@ export const content = {
   downloads: {
     mac: {
       label: "맥용 받기",
-      href: `${RELEASE}/gage-pc-starter-mac-arm64.dmg`,
+      href: `${RELEASE}/jalantier-starter-mac-arm64.dmg`,
       alt: {
         label: "인텔 맥용",
-        href: `${RELEASE}/gage-pc-starter-mac-x64.dmg`,
+        href: `${RELEASE}/jalantier-starter-mac-x64.dmg`,
       },
     },
     win: {
       label: "윈도우용 받기",
-      href: `${RELEASE}/gage-pc-starter-win-x64.exe`,
+      href: `${RELEASE}/jalantier-starter-win-x64.exe`,
     },
   },
 
