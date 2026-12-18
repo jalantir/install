@@ -3,6 +3,7 @@
 //   ?os=mac|win   접속 기기와 상관없이 그 OS 버튼을 강조(확인용)
 //   ?tab=mac|win  경고 안내 탭을 그쪽으로 열고 시작(확인용)
 //   ?no3d=1   3D 없이 대체 화면으로 시작(확인용)
+//   ?og=1     링크 미리보기 그림용 화면(제목과 물체만, 1200x630으로 캡처해 public/og.png로 쓴다)
 
 const q = new URLSearchParams(window.location.search);
 
@@ -25,11 +26,14 @@ function webglOk() {
   }
 }
 
+const og = q.get("og") === "1";
+
 export const env = {
+  og,
   os: detectOs(),
   startGuide: q.get("guide") === "1",
   startTab: q.get("tab") === "win" || q.get("tab") === "mac" ? q.get("tab") : null,
   // 좁은 화면(휴대폰)에서는 3D를 띄우지 않는다. 받기 안내만 있으면 된다.
-  no3d: q.get("no3d") === "1" || window.innerWidth < 1100 || !webglOk(),
-  reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  no3d: !og && (q.get("no3d") === "1" || window.innerWidth < 1100 || !webglOk()),
+  reducedMotion: og || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
 };

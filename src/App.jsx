@@ -151,6 +151,22 @@ export default function App() {
           transition: { duration: 0.8, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] },
         };
 
+  // 링크 미리보기 그림: 제목과 물체만 둔다.
+  if (env.og) {
+    return (
+      <div className="page og">
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+        <h1>
+          {content.title.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </h1>
+      </div>
+    );
+  }
+
   return (
     <div className="page">
       {!env.no3d && (

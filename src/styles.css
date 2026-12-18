@@ -55,6 +55,10 @@ h1 span { display: block; }
 .mock-bar i { width: 11px; height: 11px; border-radius: 50%; background: #dcd9d2; }
 .mock canvas { display: block; width: 100%; height: auto; }
 
+/* 링크 미리보기 그림용 화면(?og=1) */
+.page.og { background: radial-gradient(120% 90% at 50% 45%, #ffffff 35%, #f4f1fb 100%); }
+.page.og h1 { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 84px; line-height: 1.22; pointer-events: none; }
+
 /* 경고 넘기는 방법 */
 .guide-back { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(10px); }
 .guide { width: min(520px, 100%); padding: 32px 32px 26px; border-radius: 24px; background: #fff; text-align: left; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 30px 80px rgba(20, 20, 30, 0.2); }

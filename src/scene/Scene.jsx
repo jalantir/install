@@ -194,7 +194,7 @@ function Coin({ color }) {
 
 // 물체들: [모양, 색, 제자리 x, y, z, 크기]
 // 가운데 창(가로 약 ±2.3)의 양옆에 놓고, 일부는 창 뒤로 살짝 들어가게 둔다.
-const ITEMS = [
+const PAGE_ITEMS = [
   { C: Dumbbell, color: "#ff3d8b", home: [-3.45, -1.75, 0.6], scale: 1.2, pose: [0.15, -0.25, 0] },
   { C: Kettlebell, color: "#17cf62", home: [-2.3, -0.4, -0.8], scale: 1.35, pose: [0.1, 0.4, -0.2] },
   { C: Bubble, color: "#2aa5ff", home: [-3.9, 0.55, -0.4], scale: 1.0, pose: [0.12, 0.5, -0.12] },
@@ -203,6 +203,18 @@ const ITEMS = [
   { C: Mug, color: "#ffd21f", home: [3.85, 0.45, -0.5], scale: 1.1, pose: [0.05, -0.5, 0.08] },
   { C: Calendar, color: "#8a6bff", home: [3.95, -1.95, 0.6], scale: 0.95, pose: [0.1, -0.45, 0.05] },
 ];
+
+// 링크 미리보기 그림(1200x630)용 배치: 가운데 제목을 둘러싸고, 가장자리에서 살짝 잘리게 크게 둔다.
+const OG_ITEMS = [
+  { C: Dumbbell, color: "#ff3d8b", home: [-3.7, -1.55, 0.6], scale: 1.55, pose: [0.15, -0.25, 0] },
+  { C: Kettlebell, color: "#17cf62", home: [-2.35, 1.75, -0.4], scale: 1.25, pose: [0.1, 0.4, -0.2] },
+  { C: Bubble, color: "#2aa5ff", home: [-4.25, 0.75, -0.2], scale: 1.15, pose: [0.12, 0.5, -0.12] },
+  { C: Coin, color: "#ff7a1a", home: [-1.1, -2.1, 0], scale: 0.85, pose: [0.1, 0.6, 0] },
+  { C: Tag, color: "#f2e1ae", home: [2.2, -2.0, -0.2], scale: 1.05, pose: [0.15, -0.4, 0] },
+  { C: Mug, color: "#ffd21f", home: [3.95, 1.0, -0.3], scale: 1.35, pose: [0.05, -0.5, 0.08] },
+  { C: Calendar, color: "#8a6bff", home: [4.05, -1.45, 0.5], scale: 1.2, pose: [0.1, -0.45, 0.05] },
+];
+const ITEMS = env.og ? OG_ITEMS : PAGE_ITEMS;
 
 /** 무중력으로 떠 있는 물체들. 마우스가 가까이 오면 밀려나고, 누르면 튕기며 돈다. */
 function Floaters() {
