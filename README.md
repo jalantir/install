@@ -1,6 +1,6 @@
 # install
 
-가게 PC 스타터를 받는 한 페이지와 설치 파일(Releases)이 있는 저장소입니다.
+우리가게 PC 스타터를 받는 한 페이지와 설치 파일(Releases)이 있는 저장소입니다.
 
 - 페이지: https://jalantir.github.io/install/ (검색에 잡히지 않게 해 두었고, 링크를 아는 사람만 들어옵니다)
 - 설치 파일: 이 저장소의 Releases. 앱 저장소(`jalantir/biz-automation`, 비공개)에서 만든 파일을 올립니다(방법은 그 저장소 README).
@@ -17,7 +17,7 @@ npm run dev
 ```
 
 - **문구만 고칠 때**: `src/content.js` 하나만 고칩니다.
-- 떠 있는 3D 물체(모양·색·자리): `src/scene/Scene.jsx`의 `ITEMS`, 가운데 창에 보이는 앱 화면: `src/screen.js`
+- 떠 있는 3D 물체(모양·색·자리): `src/scene/Scene.jsx`의 `ITEMS`, 가운데 창에 보이는 앱 화면: `public/app-screen.png`(앱의 AI와 함께 만들기 화면을 1280×800 창에서 찍은 그림. 앱 화면이 바뀌면 다시 찍어 바꾼다)
 - `main`에 올리면 `.github/workflows/pages.yml`이 빌드해서 페이지로 내보냅니다. 1~2분 뒤 반영됩니다.
 
 ## 확인용 주소 파라미터

@@ -2,7 +2,6 @@ import { Component, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { content } from "./content.js";
 import { env } from "./env.js";
-import { drawScreen } from "./screen.js";
 
 const Scene = lazy(() => import("./scene/Scene.jsx"));
 
@@ -41,18 +40,8 @@ function DownloadButton({ os, primary }) {
   );
 }
 
-/** 가운데 창: 설치하면 뜨는 앱 화면 */
+/** 가운데 창: 앱의 "AI와 함께 만들기" 화면을 찍은 그림(public/app-screen.png) */
 function Mock() {
-  const ref = useRef();
-  useEffect(() => {
-    const c = ref.current;
-    const paint = () => drawScreen(c.getContext("2d"), c.width, c.height);
-    paint();
-    // 글꼴은 글자를 처음 그릴 때부터 받아 오기 시작한다. 도착하면 다시 그린다.
-    document.fonts?.addEventListener("loadingdone", paint);
-    document.fonts?.ready.then(paint);
-    return () => document.fonts?.removeEventListener("loadingdone", paint);
-  }, []);
   // 마우스를 따라 창이 아주 조금 기운다.
   const fig = useRef();
   useEffect(() => {
@@ -80,7 +69,7 @@ function Mock() {
       <div className="mock-bar" aria-hidden="true">
         <i /><i /><i />
       </div>
-      <canvas ref={ref} width={1600} height={900} role="img" aria-label={content.mockCaption} />
+      <img src={`${import.meta.env.BASE_URL}app-screen.png`} width={1920} height={1200} alt={content.mockCaption} />
     </figure>
   );
 }

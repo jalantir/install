@@ -3,7 +3,7 @@
 const RELEASE = "https://github.com/jalantir/install/releases/latest/download";
 
 export const content = {
-  eyebrow: "가게 PC 스타터",
+  eyebrow: "우리가게 PC 스타터",
   title: ["우리 가게 홈페이지,", "말로 시켜서 고쳐요"],
 
   downloads: {
@@ -51,7 +51,7 @@ export const content = {
     "예시 홈페이지의 예약 칸에는 실제 이름·연락처를 넣지 마세요.",
   ],
 
-  mockCaption: "설치하면 헬스장 예시 홈페이지가 바로 들어 있어요",
+  mockCaption: "앱의 AI와 함께 만들기 화면. 왼쪽에 헬스장 예시 홈페이지 미리보기, 오른쪽에 말로 부탁하는 대화 칸이 있어요",
   close: "닫기",
 
 };
